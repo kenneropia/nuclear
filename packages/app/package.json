@@ -4,8 +4,8 @@
   "description": "Nuclear - Renderer process",
   "scripts": {
     "postinstall": "rm -rf ./node_modules/react && rm -rf ./node_modules/react-dom",
-    "start": "webpack-dev-server --env NODE_ENV=development",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 webpack --progress --env NODE_ENV=production",
+    "start": "node init && webpack-dev-server --env NODE_ENV=development",
+    "build": "node init && cross-env NODE_OPTIONS=--max-old-space-size=8192 webpack --progress --env NODE_ENV=production",
     "test": "cross-env TZ=GMT jest --silent",
     "coverage": "cross-env TZ=GMT jest --coverage --silent",
     "lint": "eslint \"{app,test}/**/**.{js,jsx,ts,tsx}\"",
