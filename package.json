@@ -21,18 +21,18 @@
   "homepage": "https://github.com/nukeop/nuclear#readme",
   "scripts": {
     "postinstall": "electron-builder install-app-deps",
-    "start": "lerna run start --stream",
-    "build": "shx rm -rf dist && lerna run build && npm run pack",
+    "start": "node init && lerna run start --stream",
+    "build": "node init && shx rm -rf dist && lerna run build && npm run pack",
     "test": "lerna run test",
     "coverage": "lerna run coverage",
     "lint": "lerna run lint",
     "lint:fix": "lerna run lint:fix",
     "storybook": "lerna run storybook",
     "pack": "cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder --dir -c.extraMetadata.main=dist/main.js",
-    "build:linux": "lerna run build && electron-builder -c.extraMetadata.main=dist/main.js --linux --publish onTag",
-    "build:windows": "lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js --windows --publish onTag",
-    "build:macos": "lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js --macos --publish onTag",
-    "build:all": "lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js -mwl"
+    "build:linux": "node init && lerna run build && electron-builder -c.extraMetadata.main=dist/main.js --linux --publish onTag",
+    "build:windows": "node init && lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js --windows --publish onTag",
+    "build:macos": "node init && lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js --macos --publish onTag",
+    "build:all": "node init && lerna run build && cross-env NODE_OPTIONS='--max-old-space-size=8192' electron-builder -c.extraMetadata.main=dist/main.js -mwl"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^4.33.0",
@@ -150,8 +150,8 @@
       "icon": "./build/icons/512x512.png",
       "desktop": {
         "Name": "Nuclear",
-        "Name[es]": "Reproductor de música Nuclear",
-        "Comment[es]": "Reproductor que retransmite música desde fuentes encontradas automáticamente."
+        "Name[es]": "Reproductor de m\u00fasica Nuclear",
+        "Comment[es]": "Reproductor que retransmite m\u00fasica desde fuentes encontradas autom\u00e1ticamente."
       },
       "target": [
         "AppImage",

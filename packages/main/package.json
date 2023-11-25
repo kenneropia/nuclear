@@ -3,8 +3,8 @@
   "version": "0.6.30",
   "description": "Nuclear main process",
   "scripts": {
-    "start": "shx rm -rf build && webpack --env NODE_ENV=development && electron build/main.js --inspect=9001",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 webpack --progress --env NODE_ENV=production",
+    "start": "node init && shx rm -rf build && webpack --env NODE_ENV=development && electron build/main.js --inspect=9001",
+    "build": "node init && cross-env NODE_OPTIONS=--max-old-space-size=8192 webpack --progress --env NODE_ENV=production",
     "lint": "eslint src/**/**.ts",
     "lint:fix": "eslint src/**/**.ts --fix",
     "test": "jest --silent"
